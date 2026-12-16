@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GEvol uses task dependency graphs to build and validate more challenging terminal-agent benchmarks.">
+  <title>GEvol · Graph-Guided Benchmark Evolution for Terminal Agents</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>GEvol</a>
+      <nav aria-label="Project sections">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" id="top" aria-labelledby="paper-title">
+      <div class="hero-copy">
+        <h1 id="paper-title"><span>GEvol</span> Graph-Guided Benchmark Evolution for Terminal Agents</h1>
+        <p class="lead">Build more challenging terminal tasks by composing edits around shared dependencies and checking that a single solution can meet both the original and added requirements.</p>
+        <p class="authors"><span>Zhenbang Du</span>, <span>Kejing Xia</span>, <span>Junyu Zhang</span>, <span>Shenglong Yao</span>, <span>Zhiyi Shi</span>, <span>Zhiwei Zheng</span>, <span>Jun Luo</span>, <span>Xiangchi Yuan</span>, <span>Dachuan Shi</span>, <span>Qirui Jin</span>, <span>Wenke Lee</span></p>
+        <div class="hero-actions">
+          <a class="button primary" href="#results">Explore results <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#citation">Cite GEvol</a>
+        </div>
+      </div>
+
+      <figure class="graph-card">
+        <div class="graph-heading">
+          <p class="graph-label">Task dependency graph</p>
+          <p class="graph-title">Where edits interact</p>
+        </div>
+        <div class="dependency-graph" aria-hidden="true">
+          <div class="node resource"><span class="node-mark"></span><span>Input<br>resource</span></div>
+          <div class="node state"><span class="node-mark"></span><span>State<br>update</span></div>
+          <div class="wires wire-in"></div>
+          <div class="node operation"><span class="node-mark"></span><span>Shared<br>operation</span></div>
+          <div class="wires wire-out"></div>
+          <div class="node goal"><span class="node-mark"></span><span>Original<br>goal</span></div>
+          <div class="node check"><span class="node-mark"></span><span>Added<br>check</span></div>
+        </div>
+        <figcaption>An edit can change the same operation that another requirement depends on. GEvol traces these connections before choosing which edits to combine.</figcaption>
+      </figure>
+    </section>
+
+    <dl class="paper-stats wrap" aria-label="Study at a glance">
+      <div><dt>Valid evolved tasks</dt><dd>135</dd></div>
+      <div><dt>Source tasks</dt><dd>169</dd></div>
+      <div><dt>Terminal-Bench versions</dt><dd>2</dd></div>
+      <div><dt>Target agents evaluated</dt><dd>5</dd></div>
+    </dl>
+
+    <section class="section wrap" id="method" aria-labelledby="method-title">
+      <div class="section-heading">
+        <p class="eyebrow">Method</p>
+        <h2 id="method-title">From task graph to executable task</h2>
+        <p>GEvol evolves existing tasks while preserving their original goal, verifier, and execution limits.</p>
+      </div>
+      <div class="method-steps">
+        <article class="method-step">
+          <h3>Ground the task graph</h3>
+          <p>Map resources, states, operations, and goals from public task materials. An executable edit library supplies candidate transformations.</p>
+        </article>
+        <article class="method-step">
+          <h3>Compose edits</h3>
+          <p>Trace edit effects forward and new requirements backward to find shared dependencies. Compile the selected plan into instructions, environment changes, and checks.</p>
+        </article>
+        <article class="method-step">
+          <h3>Validate and refine</h3>
+          <p>Require one solution to pass the original and added checks. An independent agent then attempts the task using public information and informs a round of refinement.</p>
+        </article>
+      </div>
+      <figure class="paper-figure method-figure">
+        <a href="./assets/gevol-method.png" aria-label="Open full-size GEvol pipeline figure">
+          <img src="./assets/gevol-method.png" alt="GEvol pipeline showing the task graph and edit library, forward and backward dependency tracing, joint validation, and execution feedback." width="1577" height="755" loading="lazy">
+        </a>
+        <figcaption>Figure 2 in the paper. Task graphs guide edit selection, and joint validation checks the compiled task before independent execution feedback.</figcaption>
+      </figure>
+    </section>
+
+    <section class="results-section" id="results" aria-labelledby="results-title">
+      <div class="section wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Results</p>
+          <h2 id="results-title">How much harder are the evolved tasks?</h2>
+          <p>Across both Terminal-Bench versions, GEvol produced the largest drop in success among the evaluated evolution methods for each of the five target agents.</p>
+        </div>
+
+        <div class="results-card">
+          <div class="results-toolbar">
+            <div><h3>Agent success rate</h3><p>Mean over three runs. Lower is harder.</p></div>
+            <div class="benchmark-tabs" hidden>
+              <button type="button" id="tab-tb1" aria-controls="tb1">Terminal-Bench 1.0</button>
+              <button type="button" id="tab-tb21" aria-controls="tb21">Terminal-Bench 2.1</button>
+            </div>
+          </div>
+
+          <div class="benchmark-panel" id="tb1">
+            <h4 class="benchmark-name">Terminal-Bench 1.0</h4>
+            <table class="rates">
+              <caption class="sr-only">Terminal-Bench 1.0 success rates from Table 1</caption>
+              <thead><tr><th scope="col">Agent</th><th scope="col">Original</th><th scope="col">GEvol</th><th scope="col">Drop</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">GPT-6 Luna</th><td>52.08%</td><td>39.58%</td><td>12.50 pp</td></tr>
+                <tr><th scope="row">Claude Haiku 5.5</th><td>48.75%</td><td>26.25%</td><td>22.50 pp</td></tr>
+                <tr><th scope="row">GLM 5.3 Flash</th><td>28.75%</td><td>6.25%</td><td>22.50 pp</td></tr>
+                <tr><th scope="row">Qwen 3.8 Flash</th><td>34.17%</td><td>14.58%</td><td>19.58 pp</td></tr>
+                <tr><th scope="row">DeepSeek V4.1 Flash</th><td>41.25%</td><td>20.00%</td><td>21.25 pp</td></tr>
+              </tbody>
+            </table>
+            <p class="coverage"><strong>73.8% coverage</strong> <span>59 of 80 source tasks yielded a valid evolved task.</span></p>
+          </div>
+
+          <div class="benchmark-panel" id="tb21">
+            <h4 class="benchmark-name">Terminal-Bench 2.1</h4>
+            <table class="rates">
+              <caption class="sr-only">Terminal-Bench 2.1 success rates from Table 1</caption>
+              <thead><tr><th scope="col">Agent</th><th scope="col">Original</th><th scope="col">GEvol</th><th scope="col">Drop</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">GPT-6 Luna</th><td>61.42%</td><td>45.32%</td><td>16.10 pp</td></tr>
+                <tr><th scope="row">Claude Haiku 5.5</th><td>70.04%</td><td>34.46%</td><td>35.58 pp</td></tr>
+                <tr><th scope="row">GLM 5.3 Flash</th><td>52.81%</td><td>20.60%</td><td>32.21 pp</td></tr>
+                <tr><th scope="row">Qwen 3.8 Flash</th><td>56.55%</td><td>32.58%</td><td>23.97 pp</td></tr>
+                <tr><th scope="row">DeepSeek V4.1 Flash</th><td>54.68%</td><td>44.57%</td><td>10.11 pp</td></tr>
+              </tbody>
+            </table>
+            <p class="coverage"><strong>85.4% coverage</strong> <span>76 of 89 source tasks yielded a valid evolved task.</span></p>
+          </div>
+        </div>
+        <p class="results-note">Drop is the difference in success rates in percentage points. The comparison includes Evol-Instruct, SETA-Evol, and Envs-FORGE. The evaluation retains the original task when a method produces no valid evolved version.</p>
+      </div>
+    </section>
+
+    <section class="section wrap example" aria-labelledby="example-title">
+      <div class="section-heading">
+        <p class="eyebrow">Task example</p>
+        <h2 id="example-title">One report operation, two data states</h2>
+        <p>In <code>multi-source-data-merger</code> from Terminal-Bench 2.1, one edit changes the report input and another adds a record. The evolved task requires reports for the data before and after the update and preserves the original merged output.</p>
+      </div>
+      <figure class="paper-figure">
+        <a href="./assets/gevol-example.png" aria-label="Open full-size evolved task example">
+          <img src="./assets/gevol-example.png" alt="The original merged Parquet output remains required. Two edit branches feed report computations for the same group before and after a record is added." width="1058" height="583" loading="lazy">
+        </a>
+        <figcaption>Figure 3(b) in the paper. Both reports depend on the same computation.</figcaption>
+      </figure>
+    </section>
+
+    <section class="citation-section" id="citation" aria-labelledby="citation-title">
+      <div class="section wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Citation</p>
+          <h2 id="citation-title">Cite GEvol</h2>
+        </div>
+        <div class="citation-card">
+          <div class="citation-toolbar"><span>BibTeX</span><button class="button secondary copy-button" type="button" hidden>Copy BibTeX</button></div>
+          <pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex">@misc{du2026gevol,
+  title = {{GEvol}: Graph-Guided Benchmark Evolution for Terminal Agents},
+  author = {Du, Zhenbang and Xia, Kejing and Zhang, Junyu and Yao, Shenglong
+            and Shi, Zhiyi and Zheng, Zhiwei and Luo, Jun and Yuan, Xiangchi
+            and Shi, Dachuan and Jin, Qirui and Lee, Wenke},
+  year = {2026}
+}</code></pre>
+          <p class="sr-only" id="copy-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>GEvol</a>
+  </footer>
+</body>
+</html>
