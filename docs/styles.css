@@ -99,12 +99,13 @@ h1 span { display: block; margin-bottom: .25rem; }
 .benchmark-panel[role='tabpanel'] .benchmark-name { display: none; }
 .benchmark-panel:focus-visible { outline-offset: -3px; }
 .rates { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
-.rates th, .rates td { padding: .75rem clamp(.65rem, 3vw, 1.55rem); border-bottom: 1px solid var(--line); text-align: right; }
+.rates th, .rates td { padding: .75rem clamp(.5rem, 3.25vw - 1rem, 1.55rem); border-bottom: 1px solid var(--line); text-align: right; }
 .rates th:first-child { text-align: left; }
-.rates thead th { background: var(--paper); font-size: .74rem; }
+.rates thead th { background: var(--paper); font-size: .78rem; white-space: nowrap; }
+.rates thead .gevol-column { background: #cbeeff; }
 .rates td { white-space: nowrap; }
-.rates td:nth-child(3) { font-weight: 800; }
-.rates td:last-child { font-family: var(--mono); font-size: .83em; }
+.rates td[data-label="GEvol"] { font-weight: 800; background: var(--blue-tint); }
+.rates td[data-label="Drop"] { color: #13783b; }
 .coverage { display: flex; flex-wrap: wrap; column-gap: .75rem; padding: .9rem clamp(.8rem, 3vw, 1.55rem); font-size: .84rem; }
 .results-note { margin-top: .9rem; max-width: 57rem; font-size: .82rem; }
 
@@ -130,14 +131,20 @@ h1 span { display: block; margin-bottom: .25rem; }
   h1 { max-width: 32rem; font-size: clamp(2.45rem, 8vw, 3.65rem); text-wrap: initial; }
   .highlight-cards { grid-template-columns: 1fr; }
   .method-steps { grid-template-columns: 1fr; }
-  .rates { font-size: .83rem; }
-  .rates th, .rates td { padding-inline: .55rem; }
+  .rates, .rates tbody { display: block; }
+  .rates thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rates tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: .75rem .5rem; border-bottom: 1px solid var(--line); }
+  .rates tbody th, .rates td { padding: .35rem .1rem; border: 0; }
+  .rates tbody th { grid-column: 1 / -1; padding: 0 .3rem .4rem; }
+  .rates td { text-align: center; font-size: .9rem; }
+  .rates td::before { content: attr(data-label); display: block; color: #000; font-size: .72rem; font-weight: 700; }
+  .rates td[data-label="GEvol"] { border-radius: .4rem; }
+  .rates td[data-label="Original"], .rates td[data-label="GEvol"], .rates td[data-label="Drop"] { grid-row: 2; }
 }
 
 @media (max-width: 24rem) {
   .header-inner nav { gap: .82rem; }
   .header-inner nav a { font-size: .78rem; }
-  .rates { font-size: .76rem; }
-  .rates th, .rates td { padding-inline: .4rem; }
+  .rates td::before { font-size: .66rem; }
   .benchmark-tabs button { padding-inline: .48rem; }
 }

@@ -128,35 +128,135 @@
             <h4 class="benchmark-name">Terminal-Bench 1.0</h4>
             <table class="rates">
               <caption class="sr-only">Terminal-Bench 1.0 success rates from Table 1</caption>
-              <thead><tr><th scope="col">Agent</th><th scope="col">Original</th><th scope="col">GEvol</th><th scope="col">Drop</th></tr></thead>
+              <thead>
+                <tr>
+                  <th scope="col">Agent</th>
+                  <th scope="col">Original</th>
+                  <th scope="col">Evol-Instruct</th>
+                  <th scope="col">SETA-Evol</th>
+                  <th scope="col">Envs-FORGE</th>
+                  <th scope="col" class="gevol-column">GEvol</th>
+                  <th scope="col">Drop</th>
+                </tr>
+              </thead>
               <tbody>
-                <tr><th scope="row">GPT-6 Luna</th><td>52.08%</td><td>39.58%</td><td>12.50 pp</td></tr>
-                <tr><th scope="row">Claude Haiku 5.5</th><td>48.75%</td><td>26.25%</td><td>22.50 pp</td></tr>
-                <tr><th scope="row">GLM 5.3 Flash</th><td>28.75%</td><td>6.25%</td><td>22.50 pp</td></tr>
-                <tr><th scope="row">Qwen 3.8 Flash</th><td>34.17%</td><td>14.58%</td><td>19.58 pp</td></tr>
-                <tr><th scope="row">DeepSeek V4.1 Flash</th><td>41.25%</td><td>20.00%</td><td>21.25 pp</td></tr>
+                <tr>
+                  <th scope="row">GPT-6 Luna</th>
+                  <td data-label="Original">52.08%</td>
+                  <td data-label="Evol-Instruct">47.92%</td>
+                  <td data-label="SETA-Evol">47.50%</td>
+                  <td data-label="Envs-FORGE">42.92%</td>
+                  <td data-label="GEvol">39.58%</td>
+                  <td data-label="Drop">12.50 pp</td>
+                </tr>
+                <tr>
+                  <th scope="row">Claude Haiku 5.5</th>
+                  <td data-label="Original">48.75%</td>
+                  <td data-label="Evol-Instruct">48.75%</td>
+                  <td data-label="SETA-Evol">47.08%</td>
+                  <td data-label="Envs-FORGE">49.17%</td>
+                  <td data-label="GEvol">26.25%</td>
+                  <td data-label="Drop">22.50 pp</td>
+                </tr>
+                <tr>
+                  <th scope="row">GLM 5.3 Flash</th>
+                  <td data-label="Original">28.75%</td>
+                  <td data-label="Evol-Instruct">27.08%</td>
+                  <td data-label="SETA-Evol">16.25%</td>
+                  <td data-label="Envs-FORGE">28.33%</td>
+                  <td data-label="GEvol">6.25%</td>
+                  <td data-label="Drop">22.50 pp</td>
+                </tr>
+                <tr>
+                  <th scope="row">Qwen 3.8 Flash</th>
+                  <td data-label="Original">34.17%</td>
+                  <td data-label="Evol-Instruct">32.50%</td>
+                  <td data-label="SETA-Evol">26.25%</td>
+                  <td data-label="Envs-FORGE">29.58%</td>
+                  <td data-label="GEvol">14.58%</td>
+                  <td data-label="Drop">19.58 pp</td>
+                </tr>
+                <tr>
+                  <th scope="row">DeepSeek V4.1 Flash</th>
+                  <td data-label="Original">41.25%</td>
+                  <td data-label="Evol-Instruct">40.42%</td>
+                  <td data-label="SETA-Evol">27.50%</td>
+                  <td data-label="Envs-FORGE">32.92%</td>
+                  <td data-label="GEvol">20.00%</td>
+                  <td data-label="Drop">21.25 pp</td>
+                </tr>
               </tbody>
             </table>
-            <p class="coverage"><strong>73.8% coverage</strong> <span>59 of 80 source tasks yielded a valid evolved task.</span></p>
+            <p class="coverage"><strong>73.8% GEvol coverage</strong> <span>59 of 80 source tasks yielded a valid evolved task.</span></p>
           </div>
 
           <div class="benchmark-panel" id="tb21">
             <h4 class="benchmark-name">Terminal-Bench 2.1</h4>
             <table class="rates">
               <caption class="sr-only">Terminal-Bench 2.1 success rates from Table 1</caption>
-              <thead><tr><th scope="col">Agent</th><th scope="col">Original</th><th scope="col">GEvol</th><th scope="col">Drop</th></tr></thead>
+              <thead>
+                <tr>
+                  <th scope="col">Agent</th>
+                  <th scope="col">Original</th>
+                  <th scope="col">Evol-Instruct</th>
+                  <th scope="col">SETA-Evol</th>
+                  <th scope="col">Envs-FORGE</th>
+                  <th scope="col" class="gevol-column">GEvol</th>
+                  <th scope="col">Drop</th>
+                </tr>
+              </thead>
               <tbody>
-                <tr><th scope="row">GPT-6 Luna</th><td>61.42%</td><td>45.32%</td><td>16.10 pp</td></tr>
-                <tr><th scope="row">Claude Haiku 5.5</th><td>70.04%</td><td>34.46%</td><td>35.58 pp</td></tr>
-                <tr><th scope="row">GLM 5.3 Flash</th><td>52.81%</td><td>20.60%</td><td>32.21 pp</td></tr>
-                <tr><th scope="row">Qwen 3.8 Flash</th><td>56.55%</td><td>32.58%</td><td>23.97 pp</td></tr>
-                <tr><th scope="row">DeepSeek V4.1 Flash</th><td>54.68%</td><td>44.57%</td><td>10.11 pp</td></tr>
+                <tr>
+                  <th scope="row">GPT-6 Luna</th>
+                  <td data-label="Original">61.42%</td>
+                  <td data-label="Evol-Instruct">55.06%</td>
+                  <td data-label="SETA-Evol">49.44%</td>
+                  <td data-label="Envs-FORGE">56.18%</td>
+                  <td data-label="GEvol">45.32%</td>
+                  <td data-label="Drop">16.10 pp</td>
+                </tr>
+                <tr>
+                  <th scope="row">Claude Haiku 5.5</th>
+                  <td data-label="Original">70.04%</td>
+                  <td data-label="Evol-Instruct">65.17%</td>
+                  <td data-label="SETA-Evol">46.44%</td>
+                  <td data-label="Envs-FORGE">56.55%</td>
+                  <td data-label="GEvol">34.46%</td>
+                  <td data-label="Drop">35.58 pp</td>
+                </tr>
+                <tr>
+                  <th scope="row">GLM 5.3 Flash</th>
+                  <td data-label="Original">52.81%</td>
+                  <td data-label="Evol-Instruct">42.32%</td>
+                  <td data-label="SETA-Evol">29.96%</td>
+                  <td data-label="Envs-FORGE">36.70%</td>
+                  <td data-label="GEvol">20.60%</td>
+                  <td data-label="Drop">32.21 pp</td>
+                </tr>
+                <tr>
+                  <th scope="row">Qwen 3.8 Flash</th>
+                  <td data-label="Original">56.55%</td>
+                  <td data-label="Evol-Instruct">51.69%</td>
+                  <td data-label="SETA-Evol">41.57%</td>
+                  <td data-label="Envs-FORGE">46.07%</td>
+                  <td data-label="GEvol">32.58%</td>
+                  <td data-label="Drop">23.97 pp</td>
+                </tr>
+                <tr>
+                  <th scope="row">DeepSeek V4.1 Flash</th>
+                  <td data-label="Original">54.68%</td>
+                  <td data-label="Evol-Instruct">57.30%</td>
+                  <td data-label="SETA-Evol">49.06%</td>
+                  <td data-label="Envs-FORGE">48.31%</td>
+                  <td data-label="GEvol">44.57%</td>
+                  <td data-label="Drop">10.11 pp</td>
+                </tr>
               </tbody>
             </table>
-            <p class="coverage"><strong>85.4% coverage</strong> <span>76 of 89 source tasks yielded a valid evolved task.</span></p>
+            <p class="coverage"><strong>85.4% GEvol coverage</strong> <span>76 of 89 source tasks yielded a valid evolved task.</span></p>
           </div>
         </div>
-        <p class="results-note">Drop is the difference in success rates in percentage points. The comparison includes Evol-Instruct, SETA-Evol, and Envs-FORGE. The evaluation retains the original task when a method produces no valid evolved version.</p>
+        <p class="results-note"><strong>Drop</strong> = Original − GEvol, in percentage points (pp). If a method produces no valid evolved task, the evaluation uses the original task.</p>
       </div>
     </section>
 
