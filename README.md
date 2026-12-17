@@ -1,5 +1,7 @@
 # GEvol: Graph-Guided Benchmark Evolution for Terminal Agents
 
+[Project homepage](https://zhenbangdu.github.io/gevol/)
+
 [Zhenbang Du](https://zhenbangdu.github.io/),
 [Kejing Xia](https://les1a.github.io/),
 [Junyu Zhang](https://jyzhang1208.github.io/),
@@ -24,5 +26,3 @@ GEvol uses task dependency graphs to evolve existing terminal-agent benchmarks. 
 ## Preview the website
 
 Open `docs/index.html` from a local checkout. The site includes the method, per-agent results on both benchmarks, an evolved task example, and a copyable BibTeX citation. Its assets are included with the checkout.
-
-The website files are in `docs/`. GitHub Pages is disabled while the site is being reviewed privately.
