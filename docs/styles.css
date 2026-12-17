@@ -105,7 +105,7 @@ h1 span { display: block; margin-bottom: .25rem; }
 .rates thead .gevol-column { background: #cbeeff; }
 .rates td { white-space: nowrap; }
 .rates td[data-label="GEvol"] { font-weight: 800; background: var(--blue-tint); }
-.rates td[data-label="Drop"] { color: #13783b; }
+.rates td[data-label="Drop"] { color: #13783b; font-weight: 800; }
 .coverage { display: flex; flex-wrap: wrap; column-gap: .75rem; padding: .9rem clamp(.8rem, 3vw, 1.55rem); font-size: .84rem; }
 .results-note { margin-top: .9rem; max-width: 57rem; font-size: .82rem; }
 
