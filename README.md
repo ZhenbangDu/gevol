@@ -4,7 +4,7 @@ Zhenbang Du, Kejing Xia, Junyu Zhang, Shenglong Yao, Zhiyi Shi, Zhiwei Zheng, Ju
 
 GEvol uses task dependency graphs to evolve existing terminal-agent benchmarks. It composes edits with shared dependencies, compiles those edits into executable tasks, and checks that a single solution satisfies the original and added requirements. An independent agent then attempts the task and supplies feedback for refinement.
 
-![GEvol pipeline from grounded task graph through independent execution feedback](docs/assets/gevol-method.png)
+![GEvol pipeline from grounded task graph through independent execution feedback](docs/assets/gevol-method.svg)
 
 | Benchmark | Valid evolved tasks | Generation coverage |
 | --- | ---: | ---: |

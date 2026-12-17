@@ -35,30 +35,37 @@
         <p class="resource-note" id="resource-status">Links pending</p>
       </div>
 
-      <figure class="graph-card">
-        <div class="graph-heading">
-          <p class="graph-label">Task dependency graph</p>
-          <p class="graph-title">Where edits interact</p>
-        </div>
-        <div class="dependency-graph" aria-hidden="true">
-          <div class="node resource"><span class="node-mark"></span><span>Input<br>resource</span></div>
-          <div class="node state"><span class="node-mark"></span><span>State<br>update</span></div>
-          <div class="wires wire-in"></div>
-          <div class="node operation"><span class="node-mark"></span><span>Shared<br>operation</span></div>
-          <div class="wires wire-out"></div>
-          <div class="node goal"><span class="node-mark"></span><span>Original<br>goal</span></div>
-          <div class="node check"><span class="node-mark"></span><span>Added<br>check</span></div>
-        </div>
-        <figcaption>An edit can change the same operation that another requirement depends on. GEvol traces these connections before choosing which edits to combine.</figcaption>
+      <figure class="paper-figure">
+        <a href="./assets/gevol-teaser.svg" aria-label="Open the full-size GEvol teaser">
+          <img src="./assets/gevol-teaser.svg" alt="GEvol composes edits that share an operation. On Terminal-Bench 1.0, Claude Haiku 5.5 and DeepSeek V4.1 Flash solve fewer GEvol tasks than original or SETA-Evol tasks." width="602" height="511">
+        </a>
+        <figcaption>The paper’s teaser shows how GEvol finds shared operations and compares agent success rates on Terminal-Bench 1.0.</figcaption>
       </figure>
     </section>
 
-    <dl class="paper-stats wrap" aria-label="Study at a glance">
-      <div><dt>Valid evolved tasks</dt><dd>135</dd></div>
-      <div><dt>Source tasks</dt><dd>169</dd></div>
-      <div><dt>Terminal-Bench versions</dt><dd>2</dd></div>
-      <div><dt>Target agents evaluated</dt><dd>5</dd></div>
-    </dl>
+    <section class="highlights wrap" aria-labelledby="highlights-title">
+      <div class="highlights-heading">
+        <h2 id="highlights-title">Results on Terminal-Bench 2.1</h2>
+        <a href="#results">See all results <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="highlight-cards">
+        <article class="highlight highlight-featured">
+          <h3>Claude Haiku 5.5 success rate</h3>
+          <p class="highlight-value">−35.58 <span>pp</span></p>
+          <p class="highlight-detail">70.04% on original tasks → 34.46% with GEvol</p>
+        </article>
+        <article class="highlight">
+          <h3>GLM 5.3 Flash success rate</h3>
+          <p class="highlight-value">−32.21 <span>pp</span></p>
+          <p class="highlight-detail">52.81% on original tasks → 20.60% with GEvol</p>
+        </article>
+        <article class="highlight">
+          <h3>Valid evolved task coverage</h3>
+          <p class="highlight-value">85.4<span>%</span></p>
+          <p class="highlight-detail">76 of 89 source tasks · 25.8 pp above SETA-Evol</p>
+        </article>
+      </div>
+    </section>
 
     <section class="section wrap" id="method" aria-labelledby="method-title">
       <div class="section-heading">
@@ -81,8 +88,8 @@
         </article>
       </div>
       <figure class="paper-figure method-figure">
-        <a href="./assets/gevol-method.png" aria-label="Open full-size GEvol pipeline figure">
-          <img src="./assets/gevol-method.png" alt="GEvol pipeline showing the task graph and edit library, forward and backward dependency tracing, joint validation, and execution feedback." width="1577" height="755" loading="lazy">
+        <a href="./assets/gevol-method.svg" aria-label="Open full-size GEvol pipeline figure">
+          <img src="./assets/gevol-method.svg" alt="GEvol pipeline showing the task graph and edit library, forward and backward dependency tracing, joint validation, and execution feedback." width="1189" height="569" loading="lazy">
         </a>
         <figcaption>Figure 2 in the paper. Task graphs guide edit selection, and joint validation checks the compiled task before independent execution feedback.</figcaption>
       </figure>
@@ -148,8 +155,8 @@
         <p>In <code>multi-source-data-merger</code> from Terminal-Bench 2.1, one edit changes the report input and another adds a record. The evolved task requires reports for the data before and after the update and preserves the original merged output.</p>
       </div>
       <figure class="paper-figure">
-        <a href="./assets/gevol-example.png" aria-label="Open full-size evolved task example">
-          <img src="./assets/gevol-example.png" alt="The original merged Parquet output remains required. Two edit branches feed report computations for the same group before and after a record is added." width="1058" height="583" loading="lazy">
+        <a href="./assets/gevol-example.svg" aria-label="Open full-size evolved task example">
+          <img src="./assets/gevol-example.svg" alt="The original merged Parquet output remains required. Two edit branches feed report computations for the same group before and after a record is added." width="304" height="168" loading="lazy">
         </a>
         <figcaption>Figure 3(b) in the paper. Both reports depend on the same computation.</figcaption>
       </figure>
